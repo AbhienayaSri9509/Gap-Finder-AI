@@ -67,6 +67,12 @@ Gap-Finder-AI/
     └─ Dashboard.tsx     # Progress view
 ```
 
+## Deployed link: 
+https://gap-finder-ai-l934.vercel.app/
+
+
 ## License
 
 MIT – feel free to adapt for the hackathon.
+
+
