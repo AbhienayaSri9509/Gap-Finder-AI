@@ -1,5 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from "next";
-import formidable, { File } from "formidable";
+import formidable from "formidable";
+import type { File } from "formidable";
 import fs from "fs";
 import { vectorStore, extractText } from "../../lib/rag";
 
@@ -16,7 +17,12 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     if (err) return res.status(500).json({ error: "File parse error" });
 
     const uploaded: string[] = [];
-    const fileList = Array.isArray(files.files) ? files.files : [files.files as File];
+    const rawFiles = files.files;
+    const fileList: File[] = Array.isArray(rawFiles)
+      ? rawFiles
+      : rawFiles
+      ? [rawFiles as unknown as File]
+      : [];
 
     for (const file of fileList) {
       if (!file) continue;
